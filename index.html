@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<!-- data-theme ("dark" = mode néon nuit, "light" = mode jour) est posé sur <html> par le script ci-dessous -->
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de [Thomas Sombrun], étudiant en B1 Informatique à la recherche d'un stage ou d'une alternance.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a12">
+  <title>Thomas Sombrun — Portfolio</title>
+
+  <!-- Exécuté AVANT l'affichage :
+       1) thème : choix sauvegardé, sinon préférence du système (évite un flash de mauvaise couleur)
+       2) écran de démarrage : une seule fois par session, jamais si les animations sont réduites -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) { /* stockage indisponible */ }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      root.setAttribute("data-theme", theme);
+
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var booted = null;
+      try { booted = sessionStorage.getItem("booted"); } catch (e) { booted = "1"; }
+      if (!booted && !reduced) root.classList.add("is-booting");
+    })();
+  </script>
+
+  <!-- Google Fonts : Orbitron (titres) + Rajdhani (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== ÉCRAN DE DÉMARRAGE (affiché seulement si <html> a la classe is-booting) ===== -->
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <div class="boot-screen__inner">
+      <p class="boot-screen__title">SYSTEM BOOT<span class="boot-screen__dots">...</span></p>
+      <ul class="boot-screen__log">
+        <li>&gt; Chargement du profil joueur</li>
+        <li>&gt; Connexion au réseau ........ OK</li>
+        <li>&gt; Initialisation de l'interface</li>
+      </ul>
+      <div class="boot-screen__bar"><span class="boot-screen__fill"></span></div>
+      <p class="boot-screen__percent" id="boot-percent">0%</p>
+      <p class="boot-screen__skip">Appuyez sur une touche pour passer</p>
+    </div>
+  </div>
+
+  <!-- Lien d'évitement pour la navigation au clavier (accessibilité) -->
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- ===== EN-TÊTE ET NAVIGATION ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#about" class="header__logo" aria-label="Retour en haut de page">
+        <span aria-hidden="true">[</span>TS<span aria-hidden="true">]</span>
+      </a>
+
+      <nav id="main-nav" class="nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">Profil</a></li>
+          <li><a class="nav__link" href="#skills">Compétences</a></li>
+          <li><a class="nav__link" href="#projects">Missions</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Actions toujours visibles, même sur mobile -->
+      <div class="header__actions">
+        <!-- Bouton mode jour/nuit : masqué tant que le JS n'est pas chargé -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Mode sombre" hidden>
+          <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
+        </button>
+
+        <!-- Bouton du menu burger (mobile uniquement, < 768px) -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== SECTION À PROPOS : FICHE JOUEUR ===== -->
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="container about__inner">
+
+        <div class="about__text" data-reveal>
+          <p class="hud-label">// PLAYER_01 · <span class="hud-label__status">EN LIGNE</span></p>
+          <h1 id="about-title" class="about__title">
+            Bonjour, je suis
+            <span class="about__name glitch" data-text="[Prénom Nom]">Thomas Sombrun</span>
+          </h1>
+          <p class="about__desc">
+            Étudiant en B1 Informatique à Ynov, je me forme au développement à travers des projets concrets en Go, Java, Python et JavaScript. J’aime comprendre comment les choses fonctionnent et construire des outils utiles, de l’exploitation d’API à la création de jeux. Je recherche [un stage / une alternance] pour mettre mes compétences en pratique et continuer à progresser.
+          </p>
+          <div class="about__cta">
+            <a href="#projects" class="btn btn--primary">Voir les missions</a>
+            <a href="#contact" class="btn btn--ghost">Ouvrir un canal</a>
+          </div>
+        </div>
+
+        <!-- Fiche joueur façon interface de jeu -->
+        <aside class="player-card hud" aria-label="Fiche joueur" data-reveal>
+          <p class="player-card__header"><span>FICHE JOUEUR</span><span aria-hidden="true">ID-0001</span></p>
+
+          <!-- Photo : contour néon animé + effet glitch (les calques glitch sont décoratifs) -->
+          <div class="avatar" style="--photo: url('images/photo.jpg')">
+            <img class="avatar__img" src="images/photo.jpg" alt="Photo de profil de Thomas Sombrun" width="400" height="400" fetchpriority="high" decoding="async">
+            <span class="avatar__glitch avatar__glitch--1" aria-hidden="true"></span>
+            <span class="avatar__glitch avatar__glitch--2" aria-hidden="true"></span>
+          </div>
+
+          <dl class="player-card__stats">
+            <div class="player-card__row"><dt>Pseudo</dt><dd>Thomas SOMBRUN</dd></div>
+            <div class="player-card__row"><dt>Classe</dt><dd>Apprenti Développeur</dd></div>
+            <div class="player-card__row"><dt>Niveau</dt><dd><span class="player-card__level">LVL 1</span> · B1 Informatique</dd></div>
+            <div class="player-card__row"><dt>Guilde</dt><dd>Ynov · Bordeaux</dd></div>
+            <div class="player-card__row"><dt>Quête active</dt><dd>Entrain d'XP ses compétences de Dev</dd></div>
+          </dl>
+
+          <!-- Progression vers le niveau suivant (B2) -->
+          <div class="player-card__xp">
+            <p class="player-card__xp-label"><span id="player-xp-label">LVL 2</span></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== SECTION COMPÉTENCES : BARRES D'XP ===== -->
+    <section id="skills" class="section skills" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="hud-label" data-reveal>// MODULE_02 · ARBRE DE TALENTS</p>
+        <h2 id="skills-title" class="section__title glitch" data-text="Compétences" data-reveal>Compétences</h2>
+
+        <!-- Niveaux de 1 à 10 : à ajuster selon ton ressenti (attribut style="--progress" = niveau / 10) -->
+        <ul class="skills__grid">
+          <li class="skill-card hud" data-reveal>
+            <div class="skill-card__head"><span class="skill-card__name">Go</span><span class="skill-card__level">LVL 2</span></div>
+            <span class="skill-card__tag">Langage</span>
+          </li>
+          <li class="skill-card hud" data-reveal>
+            <div class="skill-card__head"><span class="skill-card__name">Python</span><span class="skill-card__level">LVL 1</span></div>
+            <span class="skill-card__tag">Langage</span>
+          </li>
+          <li class="skill-card hud" data-reveal>
+            <div class="skill-card__head"><span class="skill-card__name">JavaScript</span><span class="skill-card__level">LVL 1</span></div>
+            <span class="skill-card__tag">Web</span>
+          </li>
+          <li class="skill-card hud" data-reveal>
+            <div class="skill-card__head"><span class="skill-card__name">HTML / CSS</span><span class="skill-card__level">LVL 2</span></div>
+            <span class="skill-card__tag">Web</span>
+          </li>
+          <li class="skill-card hud" data-reveal>
+            <div class="skill-card__head"><span class="skill-card__name">Git</span><span class="skill-card__level">LVL 1</span></div>
+            <span class="skill-card__tag">Outil</span>
+          </li>
+          <li class="skill-card hud" data-reveal>
+            <div class="skill-card__head"><span class="skill-card__name">VS Code</span><span class="skill-card__level">LVL 3</span></div>
+            <span class="skill-card__tag">Outil</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== SECTION PROJETS : MISSIONS (FILTRES + CARROUSEL) ===== -->
+    <section id="projects" class="section projects" aria-labelledby="projects-title">
+      <div class="container">
+        <p class="hud-label" data-reveal>// MODULE_03 · JOURNAL DE MISSIONS</p>
+        <h2 id="projects-title" class="section__title glitch" data-text="Missions" data-reveal>Missions</h2>
+
+        <!-- Boutons de filtrage : générés en JS à partir des data-category des projets -->
+        <div class="projects__filters" id="filters-slot" role="group" aria-label="Filtrer les missions par catégorie"></div>
+
+        <!-- Carrousel : focusable pour la navigation au clavier (flèches gauche/droite) -->
+        <div class="carousel" id="projects-carousel" role="region" aria-roledescription="carrousel" aria-label="Mes projets" tabindex="0" data-reveal>
+
+          <div class="carousel__viewport">
+            <div class="carousel__track" id="projects-track">
+
+              <!-- Rang de difficulté : à ajuster selon ton ressenti -->
+              <article class="project-card hud" data-category="jeu">
+                <img class="project-card__img" src="images/lootstorm.svg" alt="Logo de Lootstorm : titre doré devant une épée et deux éclairs" width="600" height="400" loading="lazy" decoding="async">
+                <div class="project-card__body">
+                  <div class="mission__meta">
+                    <span class="mission__id">MISSION 01</span>
+                    <span class="mission__rank mission__rank--a">RANG A <span aria-hidden="true">◆◆◆◆◇</span><span class="sr-only">, difficulté 4 sur 5</span></span>
+                  </div>
+                  <span class="project-card__category">Jeu</span>
+                  <h3 class="project-card__title">Lootstorm</h3>
+                  <p class="project-card__desc">
+                    RPG en Go avec création de personnage (9 classes), combats au tour par tour,
+                    donjon, inventaire, marchand, forgeron, enchanteur, système de rareté du loot,
+                    sauvegarde en JSON et tests unitaires. Interface 2D en cours avec Ebiten.
+                  </p>
+                  <ul class="project-card__tags" aria-label="Technologies utilisées">
+                    <li>Go</li><li>JSON</li><li>Tests unitaires</li><li>Ebiten</li>
+                  </ul>
+                  <a class="project-card__link" href="https://github.com/thomassombrun/projet-red_LOOTSTORM" target="_blank" rel="noopener noreferrer">Voir sur GitHub <span aria-hidden="true">→</span><span class="sr-only">(nouvel onglet)</span></a>
+                </div>
+              </article>
+
+              <article class="project-card hud" data-category="api">
+                <img class="project-card__img" src="images/pokedex-go.svg" alt="Logo de Pokédex Go : appareil rétro rouge affichant un terminal" width="600" height="400" loading="lazy" decoding="async">
+                <div class="project-card__body">
+                  <div class="mission__meta">
+                    <span class="mission__id">MISSION 02</span>
+                    <span class="mission__rank mission__rank--b">RANG B <span aria-hidden="true">◆◆◆◇◇</span><span class="sr-only">, difficulté 3 sur 5</span></span>
+                  </div>
+                  <span class="project-card__category">API</span>
+                  <h3 class="project-card__title">Pokédex</h3>
+                  <p class="project-card__desc">
+                    Application Go en ligne de commande qui interroge la PokéAPI : liste des
+                    150 premiers Pokémon et fiche détaillée (types, stats, taille, poids),
+                    avec gestion des erreurs réseau et HTTP.
+                  </p>
+                  <ul class="project-card__tags" aria-label="Technologies utilisées">
+                    <li>Go</li><li>PokéAPI</li><li>HTTP</li><li>CLI</li>
+                  </ul>
+                  <!-- Quand le dépôt sera en ligne, remplace la ligne suivante par :
+                       <a class="project-card__link" href="URL_DU_DEPOT" target="_blank" rel="noopener noreferrer">Voir sur GitHub <span aria-hidden="true">→</span><span class="sr-only">(nouvel onglet)</span></a> -->
+                  <p class="project-card__nolink">Dépôt bientôt en ligne</p>
+                </div>
+              </article>
+
+              <article class="project-card hud" data-category="web">
+                <img class="project-card__img" src="images/logo-surfcasting.svg" alt="Logo d'ESC Surf Casting : canne qui lance sa ligne au-dessus des vagues" width="600" height="400" loading="lazy" decoding="async">
+                <div class="project-card__body">
+                  <div class="mission__meta">
+                    <span class="mission__id">MISSION 03</span>
+                    <span class="mission__rank mission__rank--c">RANG C <span aria-hidden="true">◆◆◇◇◇</span><span class="sr-only">, difficulté 2 sur 5</span></span>
+                  </div>
+                  <span class="project-card__category">Web</span>
+                  <h3 class="project-card__title">ESC Surf Casting</h3>
+                  <p class="project-card__desc">
+                    Page d'accueil d'une école de surf casting avec boutique en ligne : bandeau,
+                    menu déroulant, appel à l'action et pied de page en colonnes, en HTML/CSS.
+                  </p>
+                  <ul class="project-card__tags" aria-label="Technologies utilisées">
+                    <li>HTML</li><li>CSS</li><li>Responsive</li>
+                  </ul>
+                  <!-- Quand le dépôt sera en ligne, remplace la ligne suivante par un lien comme ci-dessus -->
+                  <p class="project-card__nolink">Dépôt bientôt en ligne</p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Contrôles : flèches + points (générés en JS selon le nombre de pages) -->
+          <div class="carousel__controls">
+            <button class="carousel__btn" id="carousel-prev" type="button" aria-label="Missions précédentes">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <div class="carousel__dots" id="carousel-dots" role="group" aria-label="Choisir une page de missions"></div>
+            <button class="carousel__btn" id="carousel-next" type="button" aria-label="Missions suivantes">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <!-- Annonce la position actuelle aux lecteurs d'écran -->
+          <p class="sr-only" id="carousel-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION CONTACT : CANAL DE COMMUNICATION ===== -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="contact__info" data-reveal>
+          <p class="hud-label">// MODULE_04 · COMMUNICATIONS</p>
+          <h2 id="contact-title" class="section__title glitch" data-text="Contact">Contact</h2>
+          <p>Une opportunité de stage ou d'alternance ? Ouvrez un canal, je réponds rapidement.</p>
+          <ul class="contact__links">
+            <li><a href="mailto:[email]">✉️ [email]</a></li>
+            <li><a href="[GitHub]" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="[LinkedIn]" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Formulaire envoyé à Formspree via fetch, validé en temps réel (voir script.js).
+             novalidate : on remplace les bulles natives du navigateur par nos propres messages. -->
+        <form class="form hud" id="contact-form" action="https://formspree.io/f/[MON_ID]" method="POST" novalidate data-reveal>
+          <p class="form__hint" id="form-hint">Tous les champs sont obligatoires.</p>
+
+          <div class="form__group">
+            <label class="form__label" for="name">Nom <span class="form__rule">(2 caractères minimum)</span></label>
+            <input class="form__input" type="text" id="name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-error">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="subject">Sujet</label>
+            <input class="form__input" type="text" id="subject" name="subject" required aria-describedby="subject-error">
+            <p class="form__error" id="subject-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="message">Message <span class="form__rule">(20 caractères minimum)</span></label>
+            <textarea class="form__input form__textarea" id="message" name="message" rows="5" required minlength="20" aria-describedby="message-error"></textarea>
+            <div class="form__meta">
+              <p class="form__error" id="message-error" aria-live="polite"></p>
+              <!-- Compteur visuel uniquement (la règle est déjà dans le label pour les lecteurs d'écran) -->
+              <span class="form__counter" id="message-counter" aria-hidden="true">0 / 20</span>
+            </div>
+          </div>
+
+          <!-- Piège anti-spam (honeypot) : invisible pour les humains, rempli par les robots -->
+          <input type="text" name="_gotcha" class="form__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <!-- Désactivé tant que le formulaire est invalide (géré en JS) -->
+          <button class="btn btn--primary" type="submit" id="form-submit" aria-describedby="form-hint">TRANSMETTRE</button>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Thomas Sombrun — <span class="footer__system">SYSTEM v1.0 · conçu par prompt engineering</span></p>
+      <!-- Compteur de visites (localStorage), affiché comme un succès -->
+      <p class="footer__visits" id="visit-counter"></p>
+    </div>
+  </footer>
+
+  <!-- Notification « succès débloqué » (remplie par script.js) -->
+  <div class="achievement" id="achievement" role="status" aria-live="polite" hidden>
+    <span class="achievement__icon" aria-hidden="true">🏆</span>
+    <div class="achievement__text">
+      <p class="achievement__kicker">ACHIEVEMENT UNLOCKED</p>
+      <p class="achievement__title" id="achievement-title"></p>
+      <p class="achievement__desc" id="achievement-desc"></p>
+    </div>
+    <button class="achievement__close" id="achievement-close" type="button" aria-label="Fermer la notification">✕</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+grille_oral_portfolio2 1
+grille_notation_projet_portfolio3 1
+
+Tu es un développeur front-end senior et un designer UI expert.
+Je suis étudiant en B1 Informatique et je réalise mon portfolio web
+UNIQUEMENT à l'aide de prompts (projet d'école noté). Ce premier prompt
+pose les fondations : le code doit être pensé pour accueillir plus tard
+un mode sombre, un carrousel, un filtrage de projets et un formulaire validé.
+
+## MES INFORMATIONS
+- Nom : [Prénom Nom]
+- Formation : B1 Informatique à [École], [Ville]
+- Recherche : [stage / alternance de X mois à partir de ...]
+- Présentation : [2-3 phrases sur toi, tes passions]
+- Compétences : [ex. Go, Java, Python, JavaScript, HTML/CSS, Git, VS Code]
+- Projets (titre | catégorie | description | lien) :
+  1. [Lootstorm | Jeu | Jeu en Go dans le terminal avec menus | lien]
+  2. [Pokédex | API | Exploitation d'une API en Go | lien]
+  3. [Site pêche & surfcasting | Web | Page d'accueil d'un magasin | lien]
+  4. [...]
+- Contact : [email], [GitHub], [LinkedIn]
+
+## OBJECTIF
+Créer la page avec 4 sections : À propos, Compétences, Projets, Contact,
+plus un header avec navigation et un footer.
+
+## CONTRAINTES TECHNIQUES
+- HTML5 sémantique (header, nav, main, section, footer), CSS3, JavaScript vanilla.
+  Aucun framework ni librairie.
+- 3 fichiers séparés : index.html, style.css, script.js
+- Toutes les couleurs, polices et espacements en variables CSS dans :root
+  (indispensable pour le futur mode sombre)
+- Mobile-first, accessible (attributs alt, labels, contraste WCAG AA)
+- Chaque projet porte un attribut data-category (pour le futur filtrage)
+- Images : placeholders (https://placehold.co/600x400)
+- Code commenté en français
+
+## STYLE
+Thème moderne : [ex. sombre et néon / minimaliste / couleurs X et Y],
+police Google Fonts lisible, cartes avec ombres douces, arrondis.
+
+## FORMAT DE SORTIE
+1. L'arborescence des fichiers
+2. Chaque fichier COMPLET dans son propre bloc de code
+3. 3 lignes maximum expliquant tes choix de design
+
+voici les sujets : ```
+Challenge progressif sur les 3 jours
+Structure de base :
+•    Créer une page HTML personnelle avec sections (À propos, Compétences, Projets, Contact)
+•    Générer le CSS de base avec un thème moderne
+•    Utiliser uniquement des prompts pour la génération
+Interactivité :
+•    Ajouter un formulaire de contact fonctionnel
+•    Créer un carrousel de projets avec JavaScript
+•    Implémenter un mode sombre/clair
+•    Animation d'entrée des éléments
+Fonctionnalités avancées :
+•     Système de filtrage des projets par catégorie
+•     Validation du formulaire en temps réel
+•    Compteur de visites (localStorage)
+•    Responsive design optimisé
+Personnalisation et optimisation :
+•    Amélioration du design selon les goûts personnels
+•    Optimisation des performances (compression images, minification)
+•    Tests sur différents navigateurs
+•    Documentation du processus de création 
+•    Créer un CV gamifié 
+Contraintes du défi :
+•    Obligation de documenter chaque prompt utilisé
+
+Voici les fondations de ton portfolio. Je t'ai envoyé les trois fichiers complets plutôt que de les coller dans des blocs de code : il te suffit de les mettre dans le même dossier et d'ouvrir index.html.
+
+1. Arborescence
+
+portfolio/
+├── index.html   → structure sémantique : header/nav, 4 sections, footer
+├── style.css    → variables dans :root, mobile-first, 2 points de rupture (600px / 900px)
+└── script.js    → menu mobile, lien actif au scroll, formulaire de base, année du footer
+
+2. Préparé pour les prochains prompts
+
+Mode sombre : <body data-theme="light"> est en place, avec un bloc [data-theme="dark"] en commentaire. Il suffira de redéfinir les couleurs. Le bouton ira dans #theme-slot.
+Filtrage : chaque carte a un data-category (jeu, api, web). Les boutons de filtre iront dans #filters-slot.
+Carrousel : la grille des projets a l'id #projects-track.
+Validation du formulaire : chaque champ a déjà son <p class="form__error"> relié par aria-describedby, et les classes --valid et --invalid existent.
+Compteur de visites : il ira dans #visit-counter, dans le footer.
+Organisation du JavaScript : init() liste les fonctions à ajouter.
+
+3. Choix de design
+Tu n'avais pas choisi de style, donc j'ai pris un thème minimaliste clair avec un violet principal (#5b3fd6) et un bleu canard pour les étiquettes. Les deux couleurs passent le contraste WCAG AA sur fond blanc. Les polices sont Space Grotesk pour les titres et Inter pour le texte. Les cartes ont des ombres douces et se soulèvent au survol, pour rester lisibles tout en ayant l'air modernes.
+
+À faire avant la suite : les champs entre crochets de ton prompt n'étaient pas remplis. Ils sont restés tels quels dans le HTML ([Prénom Nom], [École], [lien], le 4ᵉ projet…), donc remplace-les.
+
+D'après ta grille, la documentation des prompts vaut 8 points sur 20. Note ce prompt dès maintenant avec le résultat obtenu, et ce que tu changerais pour l'améliorer : ça te servira aussi pour la partie « analyse de l'apport de l'IA » à l'oral.
+
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+Script
+Code
+·JS
+
+Parfait. Étape 2 : ajoute l'interactivité au portfolio existant,
+sans rien supprimer de ce qui fonctionne déjà.
+
+## FONCTIONNALITÉS À AJOUTER
+1. Formulaire de contact FONCTIONNEL (nom, email, sujet, message) qui envoie
+   réellement le message via Formspree (action="https://formspree.io/f/[MON_ID]").
+   Message de confirmation après l'envoi, sans recharger la page (fetch).
+2. Carrousel des projets en JavaScript : flèches précédent/suivant,
+   indicateurs (points), défilement au swipe sur mobile, navigation au clavier.
+3. Bouton mode sombre/clair dans le header : basé sur les variables CSS,
+   respecte prefers-color-scheme au premier chargement, choix sauvegardé
+   dans localStorage.
+4. Animations d'entrée des sections au scroll avec IntersectionObserver
+   (fondu + léger glissement), désactivées si prefers-reduced-motion.
+
+## FORMAT DE SORTIE
+Les 3 fichiers COMPLETS mis à jour, puis la liste des modifications.
+
+J'ai mis à jour les 3 fichiers et ajouté les quatre fonctionnalités. Tout ce qui marchait déjà est conservé : le menu mobile, le lien actif, l'accessibilité et l'année du footer. J'ai vérifié que la syntaxe du JavaScript est valide, mais je n'ai pas testé la page dans un navigateur.
+
+Liste des modifications
+
+index.html
+
+Thème : data-theme est maintenant sur <html>. Un petit script dans le <head> applique le thème avant l'affichage, pour éviter un flash blanc en mode sombre.
+Header : l'emplacement vide #theme-slot est remplacé par un vrai bouton mode sombre/clair, dans un bloc header__actions. Il reste visible sur mobile, à côté du bouton du menu (le hamburger).
+Projets : la grille devient un carrousel, avec des flèches, des points et une zone qui annonce la position aux lecteurs d'écran.
+Formulaire : il pointe vers action="https://formspree.io/f/[MON_ID]". J'ai ajouté le champ Sujet et un champ anti-spam invisible (_gotcha).
+Animations : les éléments à animer portent l'attribut data-reveal.
+
+style.css
+
+Mode sombre : un bloc [data-theme="dark"] complet. Seules les couleurs changent, avec des contrastes WCAG AA.
+Carrousel : 1 carte visible sur mobile, 2 sur tablette, 3 sur ordinateur, réglé par la variable --per-view. Les points font 24 px pour rester faciles à toucher.
+Formulaire : de nouvelles classes pour les messages de succès et d'erreur, et un style pour le bouton désactivé pendant l'envoi.
+Animations : les classes .reveal et .is-visible gèrent le fondu et le glissement de 24 px. Elles sont neutralisées si l'utilisateur a activé prefers-reduced-motion.
+
+script.js
+
+Thème : initThemeToggle() sauvegarde le choix dans localStorage. Si l'utilisateur n'a jamais choisi, la page suit la préférence du système en direct.
+Carrousel : initCarousel() gère les flèches, les points, le swipe au doigt et le clavier (← → Début Fin). Les cartes hors écran sont rendues inert, donc on ne peut pas tomber dessus avec la touche Tab.
+Formulaire : initContactForm() envoie avec fetch vers Formspree, affiche « Envoi en cours… » puis la confirmation, et gère les erreurs réseau et les erreurs renvoyées par Formspree. Si [MON_ID] n'est pas remplacé, un message te le rappelle.
+Animations : initRevealAnimations() utilise IntersectionObserver, avec un effet en cascade sur les cartes de compétences.
+Préparé pour le filtrage : le carrousel ignore les cartes qui ont l'attribut hidden. Après un filtrage, il suffit de déclencher document.dispatchEvent(new Event("projects:updated")) pour qu'il se recalcule.
+À faire de ton côté
+Crée un formulaire sur formspree.io et remplace [MON_ID] dans index.html par ton identifiant.
+Pour tester l'envoi, ouvre la page avec l'extension Live Server de VS Code plutôt qu'en double-cliquant sur le fichier : certains navigateurs bloquent fetch depuis file://.
+Ajoute ce prompt à ta documentation. Pour l'oral, c'est un bon exemple de ce que la phrase « sans rien supprimer de ce qui fonctionne déjà » a apporté.
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+Script
+Code
+·JS
+
+Étape 3 : fonctionnalités avancées. Garde tout l'existant.
+
+Filtrage des projets par catégorie : boutons "Tous" + une catégorie par
+valeur de data-category. Le bouton actif est mis en évidence.
+Le filtrage doit fonctionner AVEC le carrousel (le carrousel se
+réinitialise sur les projets filtrés).
+Validation du formulaire en temps réel (à chaque saisie) : message
+d'erreur sous chaque champ, bordure verte ou rouge, bouton Envoyer
+désactivé tant que le formulaire est invalide, messages lus par les
+lecteurs d'écran (aria-live).
+Règles : nom ≥ 2 caractères, email valide, message ≥ 20 caractères.
+Compteur de visites avec localStorage, affiché dans le footer
+("Vous êtes venu X fois").
+Responsive optimisé : breakpoints 480px, 768px et 1024px, menu burger
+sur mobile, aucun défilement horizontal, cibles tactiles ≥ 44px.
+
+## FORMAT DE SORTIE
+Les 3 fichiers COMPLETS, puis une checklist pour tester chaque fonctionnalité.
+
+Les 3 fichiers sont à jour avec les quatre fonctionnalités avancées, et tout l'existant est conservé. Je les ai testés dans un Chrome automatisé à 320, 375, 480, 768, 1024 et 1280 px : aucun défilement horizontal, aucune erreur JavaScript, et toutes les cibles tactiles font au moins 44 px. Le filtrage, la validation et le compteur ont donné les résultats attendus.
+
+Trois choix que j'ai faits sans que tu les aies demandés :
+
+Sujet : tes règles ne parlaient pas de ce champ. Je l'ai rendu simplement obligatoire (non vide).
+Compteur de visites : une visite compte une fois par session. Recharger la page ne fait donc pas monter le chiffre. Si tu préfères compter chaque chargement, dis-le-moi.
+Boutons de filtre : ils sont créés automatiquement à partir des data-category. Tant que le 4ᵉ projet garde [categorie], un bouton « [Catégorie] » apparaît.
+Checklist de test
+
+Pour tester, ouvre la page avec Live Server dans VS Code.
+
+1. Filtrage + carrousel
+
+[ ] Les boutons « Tous », « Jeu », « API », « Web »… apparaissent avec le nombre de projets.
+[ ] « Tous » est mis en évidence au chargement.
+[ ] Un clic sur « API » n'affiche que le Pokédex et le bouton devient violet.
+[ ] Avec un seul projet, les flèches et les points disparaissent.
+[ ] Va à la 2ᵉ position du carrousel, puis clique sur un filtre : le carrousel revient au début.
+[ ] Retour sur « Tous » : les 4 projets sont là et les points sont recalculés.
+
+2. Validation en temps réel
+
+[ ] Au chargement, le bouton Envoyer est grisé.
+[ ] Nom « A » : bordure rouge et message d'erreur. Nom « Al » : bordure verte.
+[ ] Email « test@ » : erreur. Email « test@mail.fr » : vert.
+[ ] Message de 19 caractères : erreur et compteur « 19 / 20 ». À 20 caractères : vert et bouton actif.
+[ ] Clique dans un champ puis quitte-le sans rien écrire : le message « obligatoire » s'affiche.
+[ ] Avec un lecteur d'écran (NVDA, ou VoiceOver avec Cmd+F5 sur Mac), les erreurs sont lues pendant la saisie.
+[ ] Après avoir remplacé [MON_ID] : envoi, confirmation, puis formulaire vidé et remis à zéro.
+
+3. Compteur de visites
+
+[ ] Le footer affiche « Vous êtes venu 1 fois ».
+[ ] F5 : le chiffre reste le même.
+[ ] Ferme l'onglet, rouvre la page : « 2 fois ».
+[ ] Remise à zéro : DevTools (F12) → Application → Local Storage → supprime visitCount.
+
+4. Responsive
+
+Ouvre DevTools avec Ctrl+Shift+M (mode appareil).
+
+[ ] À 320 et 375 px : menu burger, boutons « Voir mes projets » et « Me contacter » empilés, 1 carte de projet visible.
+[ ] À 480 px : compétences sur 3 colonnes, boutons côte à côte.
+[ ] À 768 px : le burger disparaît, menu horizontal, 2 cartes de projet, contact sur 2 colonnes.
+[ ] À 1024 px : 3 cartes de projet, compétences sur 4 colonnes.
+[ ] À toutes les largeurs : aucune barre de défilement horizontale.
+[ ] Menu burger : il se ferme avec Échap, avec un clic en dehors, et quand on élargit la fenêtre.
+[ ] Sur un vrai téléphone : swipe sur le carrousel, et pas de zoom automatique quand on touche un champ.
+
+5. Non-régression (ce qui marchait avant)
+
+[ ] Le mode sombre marche et le choix est gardé après rechargement.
+[ ] Les flèches ← → du clavier font défiler le carrousel quand il a le focus.
+[ ] Les animations d'entrée se jouent au scroll.
+[ ] Le lien actif de la navigation change selon la section visible.
+
+Pour l'étape suivante, il te restera la partie « Personnalisation et optimisation » de la grille (2 points) : design personnalisé, minification, tests sur plusieurs navigateurs et CV gamifié.
+
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+Script
+Code
+·JS
+
+Étape finale : optimisation, tests et documentation.
+
+Performances : ajoute loading="lazy" sur les images, defer sur les scripts,
+et explique-moi pas à pas comment
+a) convertir et compresser mes images en WebP (avec Squoosh),
+b) minifier mes fichiers CSS et JS (outil en ligne ou commande),
+c) mesurer le résultat avec Lighthouse.
+Tests navigateurs : donne-moi une checklist de tests (Chrome, Firefox,
+Edge, Safari/mobile) pour chaque fonctionnalité, et corrige les
+incompatibilités connues dans mon code.
+Documentation : génère un README.md avec la présentation du projet,
+les fonctionnalités, l'arborescence, comment lancer le site, et une
+section "Processus de création avec l'IA" qui résume les 5 étapes.
+
+Voici les 5 fichiers : index.html, style.css, script.js, README.md et TESTS.md. Après toutes les modifications, j'ai relancé les tests dans Chrome entre 320 et 1280 px : aucun défilement horizontal, aucune erreur JavaScript, et tout fonctionne toujours. Je n'ai pas Firefox ni Safari ici, donc ces deux-là sont à tester par toi avec TESTS.md.
+
+1. Performances : ce qui a changé dans le code
+loading="lazy" et decoding="async" sont sur les images des projets.
+La photo de profil n'a pas loading="lazy", volontairement. C'est la première image visible à l'écran : la retarder ralentirait l'affichage, et Lighthouse le signalerait. Elle a plutôt fetchpriority="high", pour être téléchargée en premier. C'est un bon exemple pour ton oral : l'IA a ajusté ta consigne et explique pourquoi.
+defer était déjà sur script.js. Le petit script du thème dans le <head> reste bloquant exprès : c'est lui qui évite le flash blanc en mode sombre.
+Images : les placeholders sont maintenant en WebP.
+Google Fonts : j'ai retiré une graisse de police inutilisée.
+a) Convertir et compresser les images en WebP avec Squoosh
+Va sur squoosh.app et glisse ton image dans la page.
+Dans le panneau de droite, ouvre Resize et mets une largeur de 1200 px. C'est le double de la taille affichée (600 px), pour rester net sur les écrans haute définition. Pour la photo de profil, mets 800 px.
+Dans Compress, choisis WebP, avec une qualité de 75 à 80.
+Fais glisser la barre au milieu de l'image pour comparer avec l'original. Si la différence ne se voit pas, c'est bon. La taille gagnée s'affiche en bas à droite.
+Clique sur l'icône de téléchargement, puis range le fichier dans images/ (par exemple images/lootstorm.webp).
+Dans index.html, remplace src="https://placehold.co/600x400/webp" par src="images/lootstorm.webp". Garde bien width et height.
+b) Minifier le CSS et le JavaScript
+
+Garde toujours tes fichiers originaux, lisibles et commentés : c'est eux qu'on va noter. Les versions minifiées servent seulement à la mise en ligne.
+
+Avec un outil en ligne : cherche « Toptal CSS Minifier » et « Toptal JavaScript Minifier ». Colle le contenu de style.css, copie le résultat dans un nouveau fichier style.min.css, puis fais pareil pour script.js vers script.min.js.
+En ligne de commande (il faut Node.js) :
+bash
+npx clean-css-cli style.css -o style.min.css
+npx terser script.js --compress --mangle -o script.min.js
+Dans la version mise en ligne, pointe ensuite vers style.min.css et script.min.js dans index.html. Note la différence de taille des fichiers (clic droit → Propriétés) pour ta documentation.
+c) Mesurer avec Lighthouse
+Ouvre le site avec Live Server, pas en double-cliquant sur le fichier, dans une fenêtre de navigation privée de Chrome : les extensions faussent les résultats.
+Appuie sur F12 pour ouvrir les outils de développement, puis va dans l'onglet Lighthouse. S'il n'apparaît pas, clique sur ».
+Choisis le mode Navigation, l'appareil Mobile, et coche les 4 catégories.
+Clique sur Analyze page load.
+Fais une mesure avant et une après les optimisations, puis reporte les scores dans le tableau prévu dans le README.
+Les conseils sont dans les sections « Opportunities » et « Diagnostics ». Une capture d'écran du rapport, c'est une bonne preuve pour ta documentation.
+2. Tests navigateurs
+
+La checklist complète est dans TESTS.md : un tableau à cocher par fonctionnalité, pour Chrome, Firefox, Edge et Safari/mobile.
+
+Corrections de compatibilité ajoutées dans le code :
+
+Safari ancien : solutions de secours pour matchMedia, inert et overflow-x: clip.
+Safari iOS : les champs n'ont plus leur ombre et leurs coins imposés, et les effets de survol ne restent plus « collés » après un toucher.
+Firefox : la lueur rouge native sur les champs invalides est retirée.
+
+Un vrai bug corrigé : les animations d'entrée bloquaient l'effet de survol des cartes de compétences. J'utilise maintenant la propriété translate au lieu de transform, et les animations se nettoient de façon fiable.
+
+3. Documentation
+
+Le README.md contient la présentation, les fonctionnalités, l'arborescence, comment lancer le site et la configuration Formspree. Il a aussi la section « Processus de création avec l'IA » : ta méthode de prompt, un tableau des 5 étapes et un bilan.
+
+Les [à compléter] doivent être remplis par toi, avec ton ressenti et tes difficultés. Ils comptent pour 6 points sur 20 à l'oral (« apport de l'IA »), et ça se sent quand c'est écrit par quelqu'un d'autre. La 5ᵉ étape est réservée à la personnalisation et au CV gamifié. Pense aussi à créer le dossier prompts/ avec le texte exact de chaque prompt : la documentation des prompts vaut 8 points sur 20 dans la grille.
+
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+Script
+Code
+·JS
+README
+Document
+·MD
+TESTS
+Document
+·MD
+
+Voici le blocs projet du prompt 1 :
+- Projets (titre | catégorie | description | lien) :
+  1. Lootstorm | Jeu | RPG en Go avec création de personnage (9 classes),
+     combats au tour par tour, donjon, inventaire, marchand, forgeron,
+     enchanteur, système de rareté du loot, sauvegarde en JSON et tests
+     unitaires. Interface 2D en cours avec Ebiten.
+     | https://github.com/thomassombrun/projet-red_LOOTSTORM
+  2. Pokédex | API | Application Go en ligne de commande qui interroge la
+     PokéAPI : liste des 150 premiers Pokémon et fiche détaillée (types,
+     stats, taille, poids), avec gestion des erreurs réseau et HTTP.
+     | [lien GitHub ou "pas de lien"]
+  3. ESC Surf Casting | Web | Page d'accueil d'une école de surf casting
+     avec boutique en ligne : bandeau, menu déroulant, appel à l'action
+     et pied de page en colonnes, en HTML/CSS.
+     | [lien GitHub ou "pas de lien"]
+- Photo de profil : images/photo.jpg (fond noir, à intégrer dans la section
+  À propos en format rond ou avec un contour)
+
+J'ai intégré tes 3 projets et ta photo de profil. script.js n'a pas changé ; index.html, style.css, README.md et TESTS.md sont mis à jour. Après les modifications, j'ai relancé les tests : les filtres affichent bien Tous (3), Jeu, API et Web, et il n'y a ni débordement ni erreur.
+
+Projets
+
+J'ai mis tes descriptions telles quelles. Sous chaque description, j'ai ajouté des petites étiquettes de technologies : Go / JSON / Tests unitaires / Ebiten, puis Go / PokéAPI / HTTP / CLI, puis HTML / CSS / Responsive.
+Lootstorm a un lien « Voir sur GitHub » vers ton dépôt.
+Pokédex et ESC Surf Casting n'ont pas de lien pour l'instant. Ils affichent « Dépôt bientôt en ligne » plutôt qu'un lien cassé. Un commentaire dans le HTML montre la ligne à mettre à la place quand tu auras les URL.
+J'ai supprimé le 4ᵉ projet vide, donc le bouton de filtre « [Catégorie] » a disparu.
+Changement à noter : avec 3 projets et 3 cartes visibles sur ordinateur, le carrousel n'avait plus rien à faire défiler, et les flèches disparaissaient. Ce serait dommage pour la démo à l'oral. Sur ordinateur, il affiche donc maintenant 2 cartes plus larges, ce qui laisse aussi plus de place pour les longues descriptions. Si tu ajoutes un 4ᵉ projet, tu pourras repasser à 3 : un commentaire dans le CSS indique où changer.
+
+Photo de profil
+
+Elle utilise images/photo.jpg : crée un dossier images/ à côté de index.html et mets-y ta photo.
+Elle est affichée en rond, avec un contour violet et un fin anneau autour. Elle ressort ainsi bien sur le fond clair comme sur le fond sombre, malgré son fond noir.
+Elle est recadrée au centre, côté haut, sans déformation, même si elle n'est pas carrée. Si ton visage est coupé, change object-position dans .about__photo.
+Pense à la convertir en photo.webp avec Squoosh, à 800 px, puis à changer le src.
+
+Il reste à remplir : [Prénom Nom], [École], [Ville], ta présentation, ta recherche de stage, ton email, GitHub et LinkedIn. Tu peux me les envoyer dans le même format que tes projets, et je les intègre partout, README compris.
+
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+README
+Document
+·MD
+TESTS
+Document
+·MD
+
+Crée 2 logos originaux en SVG (fichiers séparés, fond transparent,
+format 600x400) pour illustrer mes cartes projets :
+1. "LOOTSTORM" : titre en lettres dorées style RPG fantasy, avec une épée
+   et un éclair (rappel du mot "storm"), reflet métallique.
+2. "Pokédex Go" : un appareil rétro rouge stylisé avec un écran affichant
+   des lignes de terminal, et un petit gopher (mascotte du langage Go).
+Les logos doivent être 100 % originaux : aucun élément repris d'un logo
+existant. Mets à jour index.html pour remplacer les placeholders des
+cartes Lootstorm et Pokédex par ces fichiers.
+
+J'ai créé les 2 logos et les ai intégrés aux cartes Lootstorm et Pokédex. Je n'ai pas dessiné le gopher : c'est la mascotte officielle du langage Go, donc ce ne serait plus 100 % original. À la place, l'appareil porte une pastille cyan « go » et l'écran affiche $ go run . : le rappel du langage est là, sans reprendre de personnage existant.
+
+Les logos (600×400, fond transparent, dans le dossier images/)
+
+lootstorm.svg : le titre LOOTSTORM en or métallique avec un contour sombre, devant une épée en acier. L'épée a une garde dorée, une poignée en cuir et des gemmes rouges, et elle est encadrée de deux éclairs bleus lumineux, avec quelques étincelles.
+pokedex-go.svg : un appareil de poche rétro rouge, légèrement incliné, avec une antenne. Son écran vert façon vieux moniteur affiche une requête à l'API, avec un curseur qui clignote. Le clignotement s'arrête si l'utilisateur a demandé moins d'animations. Le titre est à droite. J'ai évité les éléments typiques des appareils de la licence, comme la grosse lentille bleue et les voyants.
+
+J'ai vérifié le rendu sur fond clair et sur fond sombre : les deux logos restent lisibles dans les deux thèmes.
+
+Détails techniques
+
+Le texte est converti en tracés vectoriels, donc il s'affiche pareil sur tous les navigateurs, même sans la police installée. Les polices utilisées (Cardo, Archivo Black, DejaVu) sont sous licence libre.
+Après optimisation, les fichiers font environ 30 Ko et 25 Ko.
+Chaque SVG contient un <title> et une <desc>. Dans le HTML, les textes alternatifs décrivent les logos.
+index.html : les deux placeholders sont remplacés par images/lootstorm.svg et images/pokedex-go.svg. ESC Surf Casting garde son placeholder.
+style.css : les images des cartes ont un fond léger et une fine bordure, pour encadrer les logos transparents.
+README.md : l'arborescence est mise à jour.
+
+Si tu veux un logo du même style pour ESC Surf Casting, dis-le-moi.
+
+Lootstorm
+Image
+·SVG
+Pokedex go
+Image
+·SVG
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+README
+Document
+·MD
+
+Étape de personnalisation : refonte visuelle complète en style CYBERPUNK
+GAMIFIÉ + création d'un logo. Toutes les fonctionnalités existantes doivent
+continuer à marcher (carrousel, filtrage, formulaire et validation, mode
+sombre/clair, compteur de visites, animations, responsive).
+
+## 1. DIRECTION ARTISTIQUE CYBERPUNK
+- Palette néon dans les variables CSS de :root : fond quasi noir (
+#0a0a12),
+  rose néon (
+#ff2a6d), cyan (
+#05d9e8), jaune électrique (
+#f9f002),
+  texte clair (
+#d1f7ff)
+- Mode clair conservé : version "jour" lisible (fond gris clair, accents
+  magenta et cyan foncés, contraste WCAG AA)
+- Polices Google Fonts : "Orbitron" pour les titres, "Rajdhani" pour le texte
+- Effets : lueur néon (text-shadow, box-shadow), titres avec effet "glitch"
+  au survol, fines lignes de balayage (scanlines) en fond, coins coupés en
+  biais sur les cartes et boutons (clip-path), cadres façon interface de jeu
+  (HUD)
+- Ma photo de profil (fond noir) : contour néon animé et petit effet glitch
+
+## 2. GAMIFICATION DE L'INTERFACE
+- Écran de démarrage de 2 secondes ("SYSTEM BOOT..." + barre de chargement),
+  affiché une seule fois par session (sessionStorage)
+- Section À propos : fiche joueur avec pseudo, niveau, classe "Développeur"
+- Compétences : barres d'XP animées au scroll, avec niveau (LVL 1 à 10)
+- Projets : cartes façon "missions" avec rang de difficulté et tag de catégorie
+- Compteur de visites affiché comme un succès débloqué (notification
+  "ACHIEVEMENT UNLOCKED" à la 1re, 5e et 10e visite)
+- Bouton du formulaire : "TRANSMETTRE", avec message de succès
+  "TRANSMISSION RÉUSSIE"
+- Toutes les animations sont désactivées si prefers-reduced-motion est actif
+
+## 3. LOGO DU SITE DE PÊCHE (fichier séparé : images/logo-surfcasting.svg)
+Logo 100 % original en SVG pour mon projet "ESC Surf Casting" (école de surf
+casting et boutique de pêche) :
+- Éléments : une vague stylisée, une canne de surf casting qui lance, la
+  ligne qui forme un arc, le texte "ESC SURF CASTING"
+- Style flat et moderne, couleurs océan (bleu marine, turquoise, sable)
+- Format 600x400, fond transparent, lisible en petit
+Remplace le placeholder de la carte projet "ESC Surf Casting" par ce logo.
+
+## FORMAT DE SORTIE
+1. images/logo-surfcasting.svg complet
+2. style.css, script.js et index.html COMPLETS
+3. La liste des changements
+Si ta réponse est trop longue, arrête-toi à la fin d'un fichier et
+j'écrirai "continue".
+
+Voici la refonte cyberpunk gamifiée et le logo ESC Surf Casting, en 4 fichiers complets. Tout tient en une seule réponse, pas besoin d'écrire « continue ».
+
+J'ai testé dans Chrome, en mode nuit et en mode jour, sur ordinateur et à 375 px. Toutes les fonctionnalités marchent toujours : écran de démarrage, filtrage, carrousel, validation, compteur, succès. Il n'y a aucun défilement horizontal de 320 à 1024 px, et toutes les cibles tactiles font au moins 44 px. Avec « réduire les animations » activé, il n'y a ni écran de démarrage, ni glitch, ni animation.
+
+Liste des changements
+
+1. Direction artistique (style.css réécrit, organisé en 14 parties numérotées)
+
+Palette : tes couleurs néon sont dans :root et le mode nuit est celui par défaut. Le mode jour a un fond gris clair, un magenta foncé (#a8004a) et un cyan foncé (#005f68). J'ai vérifié les contrastes WCAG AA dans les deux modes.
+Polices : Orbitron pour les titres, Rajdhani pour le texte, un peu agrandi car c'est une police étroite.
+Effets : lueurs néon, grille et lignes de balayage en fond, et glitch rose et cyan sur les titres au survol. Les copies du texte utilisées pour le glitch ne sont pas lues par les lecteurs d'écran.
+Cadres « HUD » : coins coupés en biais, liseré néon et petits crochets aux coins, sur les cartes, le formulaire, les boutons et les filtres. Le contour du clavier serait coupé par les coins en biais : à la place, les boutons se remplissent en jaune quand ils ont le focus.
+Photo : cadre à coins coupés, contour en dégradé qui tourne, et petit glitch rose/cyan toutes les 5 secondes.
+
+2. Gamification
+
+Écran de démarrage : « SYSTEM BOOT... », trois lignes de journal, une barre et un pourcentage, pendant 2 secondes, une fois par session. Une touche ou un clic permet de le passer.
+Fiche joueur : pseudo, classe « Développeur », LVL 1 (B1 Informatique), guilde (école), quête active (stage) et une barre d'XP vers le niveau 2.
+Compétences : chaque carte a une barre d'XP segmentée et un niveau. Les barres se remplissent en cascade quand elles arrivent à l'écran.
+Missions : chaque carte a un numéro de mission, un rang de difficulté (A, B, C avec des ◆) et une étiquette de catégorie. La section s'appelle maintenant « Missions », et le menu « Profil / Compétences / Missions / Contact ».
+Succès : une notification « ACHIEVEMENT UNLOCKED » s'affiche à la 1ʳᵉ, 5ᵉ et 10ᵉ visite. Elle se ferme seule après 6 secondes, ou avec ✕ ou Échap. Dans le footer, le compteur est affiché comme un badge 🏆.
+Formulaire : le bouton dit « TRANSMETTRE ». Pendant l'envoi, il affiche « TRANSMISSION EN COURS… », puis « ✓ TRANSMISSION RÉUSSIE ».
+
+3. Logo images/logo-surfcasting.svg
+
+Un médaillon couleur sable avec un soleil et des vagues marine et turquoise.
+La canne et son moulinet sortent du cadre, et la ligne orange fait un grand arc avant de retomber dans la mer.
+Un ruban marine porte « ESC SURF CASTING ».
+Il est lisible sur fond clair comme sombre, et il remplace le placeholder de la carte.
+À ajuster par toi
+
+J'ai fixé moi-même ces valeurs, en attendant les tiennes :
+
+les niveaux de compétences (Go 6, Java 4, Python 4, JavaScript 5, HTML/CSS 6, Git 5, VS Code 7) ;
+les rangs des missions (Lootstorm A, Pokédex B, Surf Casting C) ;
+les 60 % d'XP de la fiche joueur.
+
+Des commentaires dans index.html indiquent où les modifier. Il reste aussi [Pseudo] et tes autres informations entre crochets.
+
+Ce prompt est ta 5ᵉ étape. Je peux compléter la section « Étape 5 » du README avec cette refonte si tu veux.
+
+Index
+Code
+·HTML
+Style
+Code
+·CSS
+Script
+Code
+·JS
+Logo surfcasting
+Image
+·SVG
+
+fais une dossier qui regroupe notre conv pour que je puisse partager la conv avec mon prof
+
+J'ai regroupé toute notre conversation dans portfolio-prompt-engineering.zip. Tu peux l'envoyer tel quel à ton prof.
+
+Contenu du dossier :
+
+LISEZ-MOI.md : la page d'accueil pour ton prof. Elle présente le projet, le contenu du dossier, par où commencer, et les 7 prompts en un tableau.
+conversation/journal-conversation.html : le fichier principal. Il s'ouvre dans n'importe quel navigateur et contient :
+un sommaire cliquable ;
+le déroulé de chaque étape : ce que tu as demandé, ce que l'IA a produit, les bugs trouvés et corrigés, et ce qu'elle a ajusté ou refusé (par exemple la photo sans chargement différé, ou le gopher) ;
+un bilan ;
+en annexe, le texte exact des 7 prompts.
+prompts/ : un fichier par prompt, avec le texte exact, la date et l'heure, les techniques de prompt utilisées et le résultat obtenu.
+site/ : le portfolio final (HTML, CSS, JS, les 3 logos, README.md, TESTS.md). Dans le README, j'ai rempli l'étape 5 (personnalisation et CV gamifié).
+
+Avant d'envoyer :
+
+Complète « Mon ressenti personnel » à la fin du journal, ainsi que les quelques [à compléter] du README. C'est ta réflexion personnelle, et c'est ce qui compte à l'oral.
+Ta photo photo.jpg n'est pas dans le dossier, car je ne l'ai pas. Ajoute-la dans site/images/ si tu veux que ton prof voie le site complet.
+Le dossier contient le texte exact de tes prompts et un résumé des réponses de l'IA, pas la copie mot pour mot de mes réponses. Si ton prof veut la conversation brute, la plupart des comptes Claude permettent de partager une conversation par un lien public. Vérifie si tu as un bouton « Partager » en haut de cette conversation.
+Portfolio prompt engineering
+ZIP
+Journal conversation
+Code
+·HTML
+
+

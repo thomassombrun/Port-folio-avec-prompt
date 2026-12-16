@@ -1,0 +1,1749 @@
+/* =========================================================
+   PORTFOLIO — THÈME CYBERPUNK GAMIFIÉ
+   ---------------------------------------------------------
+   Sommaire
+   1.  Variables (mode nuit néon par défaut, mode jour)
+   2.  Reset et base (fond grille + scanlines)
+   3.  Utilitaires : HUD (coins coupés), glitch, labels
+   4.  Boutons
+   5.  Header et navigation
+   6.  Profil : fiche joueur + avatar
+   7.  Compétences : barres d'XP
+   8.  Missions : filtres + carrousel
+   9.  Contact et formulaire
+   10. Footer et notification de succès
+   11. Écran de démarrage
+   12. Animations d'entrée
+   13. Responsive (480 / 768 / 1024 px)
+   14. Écrans tactiles et animations réduites
+   ========================================================= */
+
+/* =========================================================
+   1. VARIABLES
+   Mode nuit (néon) par défaut. Contrastes WCAG AA vérifiés :
+   texte 16:1, rose 5,1:1, cyan 10,7:1 sur --color-surface.
+   ========================================================= */
+:root {
+  /* Couleurs */
+  --color-bg: #0a0a12;
+  --color-surface: #12121f;
+  --color-surface-2: #1a1a2e;
+  --color-text: #d1f7ff;
+  --color-text-muted: #8fa9b8;
+  --color-primary: #ff2a6d;          /* rose néon */
+  --color-primary-hover: #ff5c8a;
+  --color-on-primary: #0a0a12;
+  --color-accent: #05d9e8;           /* cyan */
+  --color-warning: #f9f002;          /* jaune électrique */
+  --color-on-warning: #0a0a12;
+  --color-border: #23324a;
+  --color-error: #ff6b6b;
+  --color-success: #3dffa2;
+
+  /* Effets néon */
+  --glow-primary: 0 0 6px rgba(255, 42, 109, 0.7), 0 0 18px rgba(255, 42, 109, 0.35);
+  --glow-accent: 0 0 6px rgba(5, 217, 232, 0.7), 0 0 18px rgba(5, 217, 232, 0.3);
+  --text-glow-primary: 0 0 4px rgba(255, 42, 109, 0.8), 0 0 14px rgba(255, 42, 109, 0.45);
+  --text-glow-accent: 0 0 4px rgba(5, 217, 232, 0.8), 0 0 14px rgba(5, 217, 232, 0.4);
+  --hud-line: rgba(5, 217, 232, 0.35);
+  --hud-inner-glow: inset 0 0 30px rgba(5, 217, 232, 0.06);
+  --header-bg: rgba(10, 10, 18, 0.82);
+  --grid-line: rgba(5, 217, 232, 0.05);
+  --bg-glow-1: rgba(255, 42, 109, 0.12);
+  --bg-glow-2: rgba(5, 217, 232, 0.1);
+  --scanline: rgba(255, 255, 255, 0.025);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  /* Polices */
+  --font-body: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Orbitron", "Rajdhani", system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;              /* Rajdhani est étroite : texte un peu plus grand */
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-xxl: 1.9rem;
+
+  /* Espacements */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-xxl: 3rem;
+
+  /* Formes, tailles et animations */
+  --cut: 14px;                       /* taille des coins coupés en biais */
+  --cut-sm: 8px;
+  --radius-full: 999px;
+  --touch-target: 44px;              /* taille minimale des cibles tactiles */
+  --transition: 0.25s ease;
+  --reveal-duration: 0.6s;
+  --container-max: 1100px;
+  --header-height: 64px;
+
+  color-scheme: dark;
+}
+
+/* ===== MODE JOUR : fond gris clair, accents magenta et cyan foncés =====
+   Contrastes WCAG AA vérifiés : magenta 7:1, cyan 6,8:1, texte 17:1 */
+[data-theme="light"] {
+  --color-bg: #e4e7ee;
+  --color-surface: #f5f6f9;
+  --color-surface-2: #eceff5;
+  --color-text: #0d1020;
+  --color-text-muted: #3b4257;
+  --color-primary: #a8004a;
+  --color-primary-hover: #86003b;
+  --color-on-primary: #ffffff;
+  --color-accent: #005f68;
+  --color-warning: #5c5200;
+  --color-on-warning: #ffffff;
+  --color-border: #c3c9d6;
+  --color-error: #b3261e;
+  --color-success: #1e7a3c;
+
+  --glow-primary: 0 2px 8px rgba(168, 0, 74, 0.25);
+  --glow-accent: 0 2px 8px rgba(0, 95, 104, 0.2);
+  --text-glow-primary: none;
+  --text-glow-accent: none;
+  --hud-line: rgba(0, 95, 104, 0.35);
+  --hud-inner-glow: inset 0 0 0 transparent;
+  --header-bg: rgba(245, 246, 249, 0.88);
+  --grid-line: rgba(0, 95, 104, 0.06);
+  --bg-glow-1: rgba(168, 0, 74, 0.06);
+  --bg-glow-2: rgba(0, 95, 104, 0.06);
+  --scanline: rgba(0, 0, 0, 0.025);
+  --shadow-soft: 0 8px 24px rgba(13, 16, 32, 0.1);
+
+  color-scheme: light;
+}
+
+/* =========================================================
+   2. RESET ET BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* Halo de couleur + grille façon interface */
+  background-image:
+    radial-gradient(circle at 10% 0%, var(--bg-glow-1), transparent 45%),
+    radial-gradient(circle at 90% 35%, var(--bg-glow-2), transparent 45%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  /* Anti défilement horizontal : "hidden" pour Safari < 16, puis "clip" (garde le header sticky) */
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* Fines lignes de balayage (scanlines) par-dessus toute la page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, var(--scanline) 0 1px, transparent 1px 3px);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Focus bien visible pour la navigation clavier */
+:focus-visible {
+  outline: 3px solid var(--color-warning);
+  outline-offset: 3px;
+}
+
+/* Texte lu uniquement par les lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  background: var(--color-warning);
+  color: var(--color-on-warning);
+  z-index: 400;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-xxl) 0;
+}
+
+/* =========================================================
+   3. UTILITAIRES
+   ========================================================= */
+
+/* ----- Cadre HUD : coins coupés en biais + liseré néon -----
+   clip-path coupe les coins haut-gauche et bas-droit.
+   Le liseré des bords droits = ombre intérieure ;
+   celui des diagonales = ::after (deux dégradés en coin).
+   ::before dessine des petits crochets dans les 2 autres coins. */
+.hud {
+  --hud-color: var(--hud-line);
+  position: relative;
+  background: var(--color-surface);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  box-shadow: inset 0 0 0 1px var(--hud-color), var(--hud-inner-glow);
+  transition: box-shadow var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.hud::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent calc(var(--cut) * 0.7071 - 1px), var(--hud-color) calc(var(--cut) * 0.7071 - 1px), var(--hud-color) calc(var(--cut) * 0.7071 + 0.5px), transparent calc(var(--cut) * 0.7071 + 0.5px)) top left / var(--cut) var(--cut) no-repeat,
+    linear-gradient(315deg, transparent calc(var(--cut) * 0.7071 - 1px), var(--hud-color) calc(var(--cut) * 0.7071 - 1px), var(--hud-color) calc(var(--cut) * 0.7071 + 0.5px), transparent calc(var(--cut) * 0.7071 + 0.5px)) bottom right / var(--cut) var(--cut) no-repeat;
+}
+
+.hud::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--color-primary), var(--color-primary)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--color-primary), var(--color-primary)) bottom left / 2px 14px no-repeat;
+  opacity: 0.8;
+}
+
+.hud:hover {
+  --hud-color: var(--color-accent);
+}
+
+/* ----- Petit label technique au-dessus des titres ----- */
+.hud-label {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  text-shadow: var(--text-glow-accent);
+  margin-bottom: var(--space-sm);
+}
+
+/* Pastille « EN LIGNE » qui clignote doucement */
+.hud-label__status {
+  color: var(--color-success);
+}
+
+.hud-label__status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: var(--color-success);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color-success);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.3; }
+}
+
+/* ----- Titres de section ----- */
+.section__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+  text-shadow: var(--text-glow-accent);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-sm);
+  /* Barre néon sous le titre (dessinée en fond pour garder ::before/::after libres pour le glitch) */
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent)) left bottom / 64px 3px no-repeat;
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+/* ----- Effet GLITCH au survol -----
+   Deux copies du texte (attribut data-text) décalées en rose et cyan,
+   découpées en tranches qui sautent. Le texte n'est ajouté qu'au survol
+   et marqué comme décoratif (/ "") pour ne pas être lu deux fois. */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch:hover::before,
+.glitch:hover::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  opacity: 0.85;
+}
+
+.glitch:hover::before {
+  color: var(--color-primary);
+  animation: glitch-a 0.35s steps(2, end) infinite;
+}
+
+.glitch:hover::after {
+  color: var(--color-accent);
+  animation: glitch-b 0.35s steps(2, end) infinite reverse;
+}
+
+@keyframes glitch-a {
+  0%   { clip-path: inset(8% 0 62% 0);  transform: translate(-3px, -1px); }
+  33%  { clip-path: inset(58% 0 14% 0); transform: translate(3px, 1px); }
+  66%  { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 0); }
+  100% { clip-path: inset(72% 0 4% 0);  transform: translate(2px, -1px); }
+}
+
+@keyframes glitch-b {
+  0%   { clip-path: inset(64% 0 10% 0); transform: translate(3px, 1px); }
+  33%  { clip-path: inset(12% 0 66% 0); transform: translate(-3px, -1px); }
+  66%  { clip-path: inset(44% 0 30% 0); transform: translate(2px, 1px); }
+  100% { clip-path: inset(2% 0 80% 0);  transform: translate(-2px, 0); }
+}
+
+/* =========================================================
+   4. BOUTONS (coins coupés)
+   Le focus clavier ne peut pas utiliser outline (coupé par clip-path) :
+   on remplit le bouton en jaune électrique à la place.
+   ========================================================= */
+.btn,
+.filter-btn,
+.carousel__btn,
+.theme-toggle {
+  clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
+}
+
+.btn:focus-visible,
+.filter-btn:focus-visible,
+.carousel__btn:focus-visible,
+.theme-toggle:focus-visible {
+  outline: none;
+  background: var(--color-warning);
+  color: var(--color-on-warning);
+  box-shadow: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition), opacity var(--transition);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: var(--glow-primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+.btn--ghost:hover {
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+}
+
+[data-theme="light"] .btn--ghost:hover {
+  color: #ffffff;
+}
+
+/* =========================================================
+   5. HEADER ET NAVIGATION (mobile d'abord : menu burger)
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hud-line);
+  transition: background-color var(--transition);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font: 900 var(--fs-lg) var(--font-heading);
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  text-shadow: var(--text-glow-accent);
+  text-decoration: none;
+}
+
+.header__logo span {
+  color: var(--color-primary);
+  text-shadow: var(--text-glow-primary);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Bouton mode jour/nuit */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  font-size: 1.1rem;
+  background: var(--color-surface-2);
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--hud-line);
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  box-shadow: inset 0 0 0 1px var(--color-accent), var(--glow-accent);
+}
+
+/* Bouton burger : 44 × 44 px */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent);
+  box-shadow: var(--glow-accent);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Transformation en croix quand le menu est ouvert */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu mobile : caché par défaut, affiché avec .nav--open */
+.nav {
+  display: none;
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--hud-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.nav--open {
+  display: block;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-md);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--transition), text-shadow var(--transition), background-color var(--transition);
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--color-primary);
+  text-shadow: var(--text-glow-primary);
+}
+
+.nav__link--active::before {
+  content: "▸";
+  margin-right: 6px;
+}
+
+/* =========================================================
+   6. PROFIL : FICHE JOUEUR + AVATAR
+   ========================================================= */
+.about__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.about__text {
+  min-width: 0;
+}
+
+.about__title {
+  font-size: var(--fs-xxl);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.about__name {
+  display: inline-block;
+  color: var(--color-primary);
+  text-shadow: var(--text-glow-primary);
+  text-transform: uppercase;
+}
+
+.about__desc {
+  color: var(--color-text-muted);
+  max-width: 55ch;
+  margin-bottom: var(--space-lg);
+}
+
+.about__cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ----- Fiche joueur ----- */
+.player-card {
+  --cut: 20px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.player-card__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+}
+
+.player-card__stats {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--space-lg) 0;
+}
+
+.player-card__row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.player-card__row dt {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-top: 3px;
+}
+
+.player-card__row dd {
+  font-weight: 600;
+  min-width: 0;
+}
+
+.player-card__level {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--color-warning);
+  text-shadow: 0 0 8px rgba(249, 240, 2, 0.4);
+}
+
+[data-theme="light"] .player-card__level {
+  text-shadow: none;
+}
+
+.player-card__xp-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+/* ----- Avatar : coins coupés, contour néon animé, glitch ----- */
+.avatar {
+  --cut: 24px;
+  position: relative;
+  width: 180px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 3px;                       /* épaisseur du contour néon */
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+/* Contour : dégradé conique qui tourne derrière la photo */
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, var(--color-primary), var(--color-accent), var(--color-warning), var(--color-primary));
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+.avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  background-color: #000;            /* même couleur que le fond de la photo */
+  clip-path: polygon(calc(var(--cut) - 2px) 0, 100% 0, 100% calc(100% - var(--cut) + 2px), calc(100% - var(--cut) + 2px) 100%, 0 100%, 0 calc(var(--cut) - 2px));
+}
+
+/* Calques de glitch : copies teintées de la photo, visibles par à-coups */
+.avatar__glitch {
+  position: absolute;
+  inset: 3px;
+  background: var(--photo) center top / cover, var(--glitch-tint);
+  background-blend-mode: multiply;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avatar__glitch--1 {
+  --glitch-tint: #ff2a6d;
+  animation: avatar-glitch-1 5s steps(1, end) infinite;
+}
+
+.avatar__glitch--2 {
+  --glitch-tint: #05d9e8;
+  animation: avatar-glitch-2 5s steps(1, end) infinite;
+}
+
+@keyframes avatar-glitch-1 {
+  0%, 89%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  90% { opacity: 0.85; transform: translateX(-6px); clip-path: inset(12% 0 64% 0); }
+  92% { opacity: 0.85; transform: translateX(5px);  clip-path: inset(48% 0 30% 0); }
+  94% { opacity: 0.85; transform: translateX(-3px); clip-path: inset(76% 0 6% 0); }
+}
+
+@keyframes avatar-glitch-2 {
+  0%, 90%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  91% { opacity: 0.8; transform: translateX(6px);  clip-path: inset(30% 0 48% 0); }
+  93% { opacity: 0.8; transform: translateX(-5px); clip-path: inset(62% 0 18% 0); }
+  95% { opacity: 0.8; transform: translateX(3px);  clip-path: inset(4% 0 80% 0); }
+}
+
+/* =========================================================
+   7. COMPÉTENCES : BARRES D'XP
+   ========================================================= */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.skill-card {
+  --cut: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-md);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+}
+
+.skill-card__head {
+  display: flex;
+  flex-wrap: wrap;               /* sur petit écran, le niveau passe sous le nom */
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: var(--space-sm);
+}
+
+.skill-card__name {
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.skill-card__level {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-warning);
+}
+
+.skill-card__tag {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* Barre d'XP segmentée.
+   --progress (0 à 1) est défini dans le HTML. La classe .xp-bar--pending
+   (ajoutée en JS) la vide, puis elle se remplit quand elle apparaît à l'écran. */
+.xp-bar {
+  position: relative;
+  height: 10px;
+  margin-top: var(--space-xs);
+  overflow: hidden;
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+.xp-bar__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--progress, 0) * 100%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(0, 0, 0, 0.35) 9px 11px),
+    linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  box-shadow: var(--glow-accent);
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--xp-delay, 0s);
+}
+
+.xp-bar--pending .xp-bar__fill {
+  width: 0;
+}
+
+/* =========================================================
+   8. MISSIONS : FILTRES + CARROUSEL
+   ========================================================= */
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.projects__filters:empty {
+  display: none;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-md);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--hud-line);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* Bouton actif mis en évidence */
+.filter-btn[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--glow-primary);
+}
+
+.filter-btn__count {
+  margin-left: var(--space-sm);
+  opacity: 0.8;
+}
+
+/* ----- Carrousel -----
+   --per-view = nombre de cartes visibles, lu aussi par le JavaScript. */
+.carousel {
+  --per-view: 1;
+  --carousel-gap: var(--space-lg);
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  padding: var(--space-sm) 0 var(--space-md);
+  touch-action: pan-y; /* le scroll vertical reste possible, le swipe horizontal est géré en JS */
+}
+
+.carousel__track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--carousel-gap);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+/* ----- Carte « mission » ----- */
+.project-card {
+  --cut: 18px;
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--carousel-gap)) / var(--per-view));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Carte masquée par le filtrage */
+.project-card[hidden] {
+  display: none;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-card__img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background-color: var(--color-surface-2); /* fond derrière les logos SVG transparents */
+  border-bottom: 1px solid var(--hud-line);
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.mission__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.mission__id {
+  color: var(--color-text-muted);
+}
+
+/* Rang de difficulté : couleur selon le rang */
+.mission__rank {
+  padding: 2px var(--space-sm);
+  font-weight: 700;
+  color: var(--rank-color);
+  box-shadow: inset 0 0 0 1px var(--rank-color);
+}
+
+.mission__rank--a { --rank-color: var(--color-primary); }
+.mission__rank--b { --rank-color: var(--color-warning); }
+.mission__rank--c { --rank-color: var(--color-accent); }
+
+.project-card__category {
+  align-self: flex-start;
+  padding: 2px var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-on-primary);
+  background: var(--color-accent);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+[data-theme="light"] .project-card__category {
+  color: #ffffff;
+}
+
+.project-card__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-card__desc {
+  color: var(--color-text-muted);
+  flex-grow: 1;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.project-card__tags li {
+  padding: 1px var(--space-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.project-card__nolink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  min-height: var(--touch-target);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.project-card__link:hover {
+  text-shadow: var(--text-glow-primary);
+  text-decoration: underline;
+}
+
+/* Contrôles du carrousel */
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.carousel__controls[hidden] {
+  display: none;
+}
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: none;
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.carousel__btn:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+}
+
+.carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Zone cliquable de 44 px, indicateur visuel plus petit */
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: "";
+  width: 12px;
+  height: 4px;
+  background: var(--color-border);
+  transition: width var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.carousel__dot[aria-current="true"]::before {
+  width: 28px;
+  background: var(--color-primary);
+  box-shadow: var(--glow-primary);
+}
+
+/* =========================================================
+   9. CONTACT ET FORMULAIRE
+   ========================================================= */
+.contact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+}
+
+.contact__info p {
+  color: var(--color-text-muted);
+}
+
+.contact__links {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-md);
+}
+
+.contact__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+
+.contact__links a:hover {
+  text-shadow: var(--text-glow-accent);
+}
+
+.form {
+  --cut: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.form:hover {
+  --hud-color: var(--hud-line); /* pas de changement de liseré au survol du formulaire */
+}
+
+.form__hint {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form__label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.form__rule {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.form__input {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  font-size: max(16px, var(--fs-base)); /* ≥ 16px : évite le zoom automatique sur iPhone */
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 0;
+  -webkit-appearance: none; /* Safari iOS : retire l'ombre intérieure et les coins arrondis imposés */
+  appearance: none;
+  clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
+  transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+/* Focus des champs : bordure jaune (l'outline serait coupé par clip-path) */
+.form__input:focus {
+  border-color: var(--color-warning);
+  outline: none;
+  box-shadow: inset 0 0 12px rgba(249, 240, 2, 0.12);
+}
+
+.form__textarea {
+  resize: vertical;
+}
+
+/* Firefox : retire la lueur rouge native sur les champs invalides */
+.form__input:invalid {
+  box-shadow: none;
+}
+
+.form__input:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/* États de la validation en temps réel */
+.form__input--invalid,
+.form__input--invalid:focus {
+  border-color: var(--color-error);
+}
+
+.form__input--valid,
+.form__input--valid:focus {
+  border-color: var(--color-success);
+}
+
+.form__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.form__error {
+  min-height: 1.4em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* Le symbole complète la couleur (l'info n'est pas transmise par la couleur seule) */
+.form__error:not(:empty)::before {
+  content: "✕ ";
+}
+
+.form__counter {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.form__counter--ok {
+  color: var(--color-success);
+}
+
+/* Champ anti-spam totalement retiré de l'affichage */
+.form__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.form .btn {
+  width: 100%;
+}
+
+.form__status {
+  min-height: 1.6em;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.form__status--success {
+  color: var(--color-success);
+  text-shadow: 0 0 10px rgba(61, 255, 162, 0.4);
+}
+
+[data-theme="light"] .form__status--success {
+  text-shadow: none;
+}
+
+.form__status--error {
+  color: var(--color-error);
+}
+
+/* =========================================================
+   10. FOOTER ET NOTIFICATION DE SUCCÈS
+   ========================================================= */
+.footer {
+  padding: var(--space-lg) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--hud-line);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  transition: background-color var(--transition);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.footer__system {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+/* Compteur de visites affiché comme un succès */
+.footer__visits {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 700;
+  color: var(--color-warning);
+  box-shadow: inset 0 0 0 1px var(--color-warning);
+  clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
+}
+
+.footer__visits::before {
+  content: "🏆";
+  content: "🏆" / "";
+}
+
+.footer__visits:empty {
+  display: none;
+}
+
+/* Notification « ACHIEVEMENT UNLOCKED » */
+.achievement {
+  --cut: 14px;
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  left: var(--space-md);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 380px;
+  margin-left: auto;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-warning), 0 0 24px rgba(249, 240, 2, 0.25);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  animation: achievement-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.achievement[hidden] {
+  display: none;
+}
+
+.achievement--hide {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes achievement-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.achievement__icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 8px rgba(249, 240, 2, 0.6));
+}
+
+.achievement__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.achievement__kicker {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-warning);
+}
+
+.achievement__title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.achievement__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.achievement__close {
+  align-self: flex-start;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin: calc(-1 * var(--space-sm)) calc(-1 * var(--space-sm)) 0 0;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.achievement__close:hover {
+  color: var(--color-text);
+}
+
+/* =========================================================
+   11. ÉCRAN DE DÉMARRAGE
+   Affiché seulement si <html> a la classe .is-booting
+   (ajoutée par le script du <head>, une fois par session).
+   Toujours en couleurs « nuit » : c'est l'écran du système.
+   ========================================================= */
+.boot-screen {
+  display: none;
+}
+
+.is-booting body {
+  overflow: hidden;
+}
+
+.is-booting .boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    #0a0a12;
+  color: #05d9e8;
+  font-family: var(--font-heading);
+  transition: opacity 0.35s ease;
+}
+
+.boot-screen--hide {
+  opacity: 0;
+}
+
+.boot-screen__inner {
+  width: 100%;
+  max-width: 420px;
+}
+
+.boot-screen__title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ff2a6d;
+  text-shadow: 0 0 8px rgba(255, 42, 109, 0.8);
+}
+
+.boot-screen__dots {
+  animation: pulse 0.8s steps(2, end) infinite;
+}
+
+.boot-screen__log {
+  margin: var(--space-md) 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #d1f7ff;
+}
+
+/* Les lignes apparaissent une par une */
+.boot-screen__log li {
+  opacity: 0;
+  animation: boot-line 0.2s ease forwards;
+}
+
+.boot-screen__log li:nth-child(1) { animation-delay: 0.2s; }
+.boot-screen__log li:nth-child(2) { animation-delay: 0.7s; }
+.boot-screen__log li:nth-child(3) { animation-delay: 1.2s; }
+
+@keyframes boot-line {
+  to { opacity: 1; }
+}
+
+.boot-screen__bar {
+  height: 12px;
+  padding: 2px;
+  box-shadow: inset 0 0 0 1px #05d9e8;
+}
+
+.boot-screen__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ff2a6d, #05d9e8);
+  box-shadow: 0 0 10px #05d9e8;
+  animation: boot-load 2s linear forwards;
+}
+
+@keyframes boot-load {
+  to { width: 100%; }
+}
+
+.boot-screen__percent {
+  margin-top: var(--space-sm);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.boot-screen__skip {
+  margin-top: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: #8fa9b8;
+  text-align: center;
+}
+
+/* =========================================================
+   12. ANIMATIONS D'ENTRÉE AU SCROLL
+   La classe .reveal n'est ajoutée qu'en JavaScript : sans JS, tout reste visible.
+   "translate" (et non "transform") pour ne pas écraser les effets de survol.
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity var(--reveal-duration) ease var(--reveal-delay, 0s),
+    translate var(--reveal-duration) ease var(--reveal-delay, 0s),
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* =========================================================
+   13. RESPONSIVE
+   ========================================================= */
+
+/* ----- Grand mobile (≥ 480px) ----- */
+@media (min-width: 480px) {
+  :root {
+    --fs-xxl: 2.2rem;
+  }
+
+  .container {
+    padding: 0 var(--space-lg);
+  }
+
+  .about__cta {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .skills__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .form {
+    padding: var(--space-lg);
+  }
+
+  .form .btn {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .footer__inner {
+    gap: var(--space-xs);
+  }
+}
+
+/* ----- Tablette (≥ 768px) : fin du menu burger ----- */
+@media (min-width: 768px) {
+  :root {
+    --fs-xl: 1.75rem;
+    --fs-xxl: 2.5rem;
+    --space-xxl: 4.5rem;
+  }
+
+  /* Le menu devient horizontal, le burger disparaît */
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    position: static;
+    margin-left: auto;
+    margin-right: var(--space-sm);
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav__list {
+    flex-direction: row;
+  }
+
+  .nav__link {
+    padding: 0 var(--space-sm);
+  }
+
+  .about__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .about__text {
+    flex: 1;
+  }
+
+  .player-card {
+    flex: 0 0 340px;
+    margin: 0;
+  }
+
+  .carousel {
+    --per-view: 2;
+  }
+
+  .contact__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .achievement {
+    left: auto;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+}
+
+/* ----- Ordinateur (≥ 1024px) ----- */
+@media (min-width: 1024px) {
+  :root {
+    --fs-xl: 2rem;
+    --fs-xxl: 3rem;
+  }
+
+  .nav__link {
+    padding: 0 var(--space-md);
+  }
+
+  .player-card {
+    flex-basis: 380px;
+  }
+
+  .avatar {
+    width: 200px;
+  }
+
+  .skills__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Avec 3 projets, on garde 2 cartes visibles : le carrousel reste utile
+     sur ordinateur (passer à 3 quand tu auras 4 projets ou plus) */
+  .carousel {
+    --per-view: 2;
+  }
+}
+
+/* =========================================================
+   14. ÉCRANS TACTILES ET ANIMATIONS RÉDUITES
+   ========================================================= */
+
+/* Écrans tactiles : pas d'effet de survol « collé » après un toucher */
+@media (hover: none) {
+  .btn:hover:not(:disabled),
+  .skill-card:hover,
+  .project-card:hover {
+    transform: none;
+  }
+
+  .glitch:hover::before,
+  .glitch:hover::after {
+    content: "";
+    animation: none;
+  }
+}
+
+/* Animations réduites : tout est coupé (glitch, contour, scanlines restent fixes) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
+  }
+
+  .glitch:hover::before,
+  .glitch:hover::after,
+  .avatar__glitch {
+    display: none;
+  }
+
+  .is-booting .boot-screen {
+    display: none;
+  }
+}
